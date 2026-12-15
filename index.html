@@ -28,6 +28,7 @@ h2{color:var(--green);margin:0 0 12px}
 .room small{color:var(--muted)}
 .price{color:var(--green);font-weight:700;white-space:nowrap;text-align:right}
 .note{margin-top:12px;font-weight:700;color:var(--green)}
+.hint{color:var(--muted);font-size:.9rem;margin:4px 0 0}
 label{display:block;font-weight:600;margin:10px 0 4px}
 .card input,.card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem}
 .qr{border:2px dashed var(--line);border-radius:12px;padding:28px 12px;text-align:center;color:var(--muted)}
@@ -49,6 +50,7 @@ footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:.9r
 <h2 data-i="rooms"></h2>
 <div class="card"><div class="ph" data-r="1"></div><div class="room"><div><b data-i="r1n"></b><br><small data-i="r1d"></small></div><div class="price">₹699 <span data-i="short"></span><br>₹800 <span data-i="day"></span></div></div></div>
 <div class="card"><div class="ph" data-r="2"></div><div class="room"><div><b data-i="r2n"></b><br><small data-i="r2d"></small></div><div class="price">₹799 <span data-i="short"></span><br>₹1,200 <span data-i="day"></span></div></div></div>
+<p class="hint" data-i="exn"></p>
 </section>
 <section id="book">
 <h2 data-i="booking"></h2>
@@ -70,6 +72,7 @@ footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:.9r
 <label for="cout" data-i="cout"></label><input id="cout" type="date">
 </div>
 <label for="guests" data-i="guests"></label><input id="guests" type="number" min="1" value="2">
+<p class="hint" data-i="exn"></p>
 <div class="note" id="pr"></div>
 <a id="send" class="btn" href="#book" target="_blank" rel="noopener" data-i="send"></a>
 </div>
@@ -91,10 +94,11 @@ footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:.9r
 <script>
 var PHONE="919866391813";
 var S_FROM=7,S_TO=20;
-var SP=[699,799],DP=[800,1200];
+var SP=[699,799],DP=[800,1200],EXTRA=500,INCL=2;
 var EN_ROOMS=["Non-AC Room","AC Room"];
 var T={
 en:{tag:"Clean rooms, warm hospitality",cta:"Book now",rooms:"Our Rooms",day:"/ day (24 hrs)",short:"/ up to 5 hrs",
+exn:"Each room is for 2 guests. Extra person: ₹500 extra.",xp:"extra person",
 r1n:"Non-AC Room",r1d:"Bed, TV, fan · No AC",r2n:"AC Room",r2d:"Bed, TV, AC",
 booking:"Room Booking",name:"Your name",name_p:"Name",phone:"Phone number",phone_p:"10-digit number",room:"Room type",
 stay:"Stay type",st1:"Short stay (1 to 5 hours)",st2:"Full day (24 hours)",date:"Date",arr:"Arrival time",hrs_l:"Number of hours",
@@ -103,6 +107,7 @@ fill:"Please fill name, phone and dates",range:"Short stay is available only bet
 pay_t:"After sending your booking, scan this QR to pay the advance. Send the payment screenshot on WhatsApp.",
 qr:"📱 Our PhonePe QR will appear here",contact:"Contact Us",addr:"Pillar No. 1732, Madhapur, Hyderabad (opposite Indian Oil Bank)",times:"Short stay: 7 AM to 8 PM · Full day: 24 hours"},
 te:{tag:"శుభ్రమైన గదులు, మంచి ఆతిథ్యం",cta:"ఇప్పుడే బుక్ చేయండి",rooms:"మా గదులు",day:"/ రోజు (24 గంటలు)",short:"/ 5 గంటల వరకు",
+exn:"ప్రతి రూమ్ 2 మందికి మాత్రమే. ఎక్స్ట్రా వ్యక్తికి ₹500 అదనం.",xp:"ఎక్స్ట్రా వ్యక్తి",
 r1n:"నాన్-AC రూమ్",r1d:"బెడ్, TV, ఫ్యాన్ · AC లేదు",r2n:"AC రూమ్",r2d:"బెడ్, TV, AC",
 booking:"రూమ్ బుకింగ్",name:"మీ పేరు",name_p:"పేరు",phone:"ఫోన్ నంబర్",phone_p:"10 అంకెల నంబర్",room:"రూమ్ రకం",
 stay:"బస రకం",st1:"తక్కువ సమయం (1 నుంచి 5 గంటలు)",st2:"పూర్తి రోజు (24 గంటలు)",date:"తేదీ",arr:"వచ్చే సమయం",hrs_l:"ఎన్ని గంటలు",
@@ -111,6 +116,7 @@ fill:"పేరు, ఫోన్, తేదీలు నింపండి",rang
 pay_t:"బుకింగ్ పంపిన తర్వాత, ఈ QR స్కాన్ చేసి అడ్వాన్స్ చెల్లించండి. పేమెంట్ స్క్రీన్‌షాట్ WhatsApp లో పంపండి.",
 qr:"📱 ఇక్కడ మా PhonePe QR వస్తుంది",contact:"సంప్రదించండి",addr:"పిల్లర్ నం. 1732, మాదాపూర్, హైదరాబాద్ (ఇండియన్ ఆయిల్ బ్యాంక్ ఎదురుగా)",times:"తక్కువ సమయం: ఉదయం 7 నుంచి రాత్రి 8 · పూర్తి రోజు: 24 గంటలు"},
 hi:{tag:"साफ-सुथरे कमरे, बेहतरीन मेहमाननवाज़ी",cta:"अभी बुक करें",rooms:"हमारे कमरे",day:"/ दिन (24 घंटे)",short:"/ 5 घंटे तक",
+exn:"हर कमरा केवल 2 लोगों के लिए है। अतिरिक्त व्यक्ति के लिए ₹500 अलग से।",xp:"अतिरिक्त व्यक्ति",
 r1n:"नॉन-AC रूम",r1d:"बेड, TV, पंखा · AC नहीं",r2n:"AC रूम",r2d:"बेड, TV, AC",
 booking:"रूम बुकिंग",name:"आपका नाम",name_p:"नाम",phone:"फ़ोन नंबर",phone_p:"10 अंकों का नंबर",room:"रूम का प्रकार",
 stay:"ठहरने का प्रकार",st1:"कम समय (1 से 5 घंटे)",st2:"पूरा दिन (24 घंटे)",date:"तारीख",arr:"आने का समय",hrs_l:"कितने घंटे",
@@ -123,14 +129,20 @@ var cur="en";
 function g(i){return document.getElementById(i)}
 function v(i){return g(i).value.trim()}
 function money(n){return "₹"+n.toLocaleString("en-IN")}
-function amount(){var i=g("room").selectedIndex;return g("stay").value=="s"?SP[i]:DP[i]}
-function upd(){var s=g("stay").value=="s";g("shortBox").style.display=s?"":"none";g("dayBox").style.display=s?"none":"";g("pr").textContent=T[cur].price+": "+money(amount())}
+function base(){var i=g("room").selectedIndex;return g("stay").value=="s"?SP[i]:DP[i]}
+function extra(){var n=parseInt(g("guests").value)||1;return Math.max(0,n-INCL)}
+function amount(){return base()+extra()*EXTRA}
+function upd(){var s=g("stay").value=="s";g("shortBox").style.display=s?"":"none";g("dayBox").style.display=s?"none":"";
+var x=extra(),t=T[cur].price+": "+money(amount());
+if(x>0){t+=" ("+money(base())+" + "+x+" × "+money(EXTRA)+" "+T[cur].xp+")"}
+g("pr").textContent=t}
 function setLang(l){cur=l;document.documentElement.lang=l;var t=T[l];
 document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t[e.getAttribute("data-i")]});
 document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t[e.getAttribute("data-p")]});upd()}
 g("lang").addEventListener("change",function(){setLang(this.value)});
 g("room").addEventListener("change",upd);
 g("stay").addEventListener("change",upd);
+g("guests").addEventListener("input",upd);
 function bed(x,w){return '<rect x="'+x+'" y="80" width="'+w+'" height="20" rx="4" fill="#8d5a2b"/><rect x="'+x+'" y="95" width="'+w+'" height="40" rx="6" fill="#66bb6a"/><rect x="'+(x+8)+'" y="88" width="'+(w*0.3)+'" height="14" rx="5" fill="#fff"/><rect x="'+x+'" y="112" width="'+w+'" height="23" rx="6" fill="#f6b800"/><rect x="'+(x+6)+'" y="135" width="8" height="10" fill="#5d3a1a"/><rect x="'+(x+w-14)+'" y="135" width="8" height="10" fill="#5d3a1a"/>'}
 function room(n){var s='<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample room illustration"><rect width="320" height="130" fill="#fff1b8"/><rect y="130" width="320" height="50" fill="#c8a46b"/><rect x="215" y="22" width="70" height="55" fill="#bde3f5" stroke="#fff" stroke-width="4"/><path d="M250 22v55M215 50h70" stroke="#fff" stroke-width="3"/>';
 s+=bed(95,130);
@@ -145,7 +157,8 @@ var s=g("stay").value=="s";
 if(!v("name")||!v("phone")||(s?(!v("sdate")||!v("stime")):(!v("cin")||!v("cout")))){e.preventDefault();this.textContent=T[cur].fill;return}
 var h=+v("shrs");
 if(s){var p=v("stime").split(":"),a=+p[0]+p[1]/60;if(a<S_FROM||a+h>S_TO){e.preventDefault();this.textContent=T[cur].range;return}}
-var m="Hello, room booking at Mamidi Residency:\nName: "+v("name")+"\nPhone: "+v("phone")+"\nRoom: "+EN_ROOMS[g("room").selectedIndex]+"\nStay: "+(s?"Short stay, "+h+" hour(s)\nDate: "+v("sdate")+"\nArrival: "+v("stime"):"Full day (24 hours)\nCheck-in: "+v("cin")+"\nCheck-out: "+v("cout"))+"\nGuests: "+v("guests")+"\nPrice: "+money(amount());
+var x=extra();
+var m="Hello, room booking at Mamidi Residency:\nName: "+v("name")+"\nPhone: "+v("phone")+"\nRoom: "+EN_ROOMS[g("room").selectedIndex]+"\nStay: "+(s?"Short stay, "+h+" hour(s)\nDate: "+v("sdate")+"\nArrival: "+v("stime"):"Full day (24 hours)\nCheck-in: "+v("cin")+"\nCheck-out: "+v("cout"))+"\nGuests: "+v("guests")+(x>0?" (extra persons: "+x+")":"")+"\nPrice: "+money(amount());
 this.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);
 this.textContent=T[cur].send;
 });
