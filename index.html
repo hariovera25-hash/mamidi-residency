@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Mamidi Residency</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#2e7d32">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root{--bg:#fffdf3;--card:#fff;--text:#1f2a1a;--muted:#5d6b55;--green:#2e7d32;--yellow:#f6b800;--line:#e6e2c8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141a12;--card:#1e271b;--text:#f1f0e2;--muted:#a9b59f;--green:#66bb6a;--yellow:#ffca28;--line:#33402e}}
+:root[data-theme="dark"]{--bg:#141a12;--card:#1e271b;--text:#f1f0e2;--muted:#a9b59f;--green:#66bb6a;--yellow:#ffca28;--line:#33402e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,"Noto Sans Telugu","Noto Sans Devanagari","Nirmala UI",sans-serif;line-height:1.6}
+.wrap{max-width:640px;margin:0 auto;padding:0 16px}
+header{background:linear-gradient(135deg,#2e7d32,#f6b800);color:#fff;padding:14px 16px 32px;text-align:center}
+.top{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:.9rem}
+.top select{width:auto;padding:6px 10px;border-radius:8px;border:0;background:#ffffffe6;color:#1f2a1a;font-size:.95rem}
+header h1{margin:18px 0 0;font-size:2rem}
+header p{margin:6px 0 0}
+.btn{display:inline-block;background:var(--yellow);color:#1f2a1a;font-weight:700;border:0;border-radius:10px;padding:12px 20px;font-size:1rem;text-decoration:none;cursor:pointer}
+header .btn{margin-top:16px}
+section{padding:24px 0}
+h2{color:var(--green);margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.room{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.room small{color:var(--muted)}
+.price{color:var(--green);font-weight:700;white-space:nowrap}
+label{display:block;font-weight:600;margin:10px 0 4px}
+.card input,.card select{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);font-size:1rem}
+.qr{border:2px dashed var(--line);border-radius:12px;padding:28px 12px;text-align:center;color:var(--muted)}
+footer{text-align:center;color:var(--muted);padding:24px 16px 40px;font-size:.9rem}
+#send{width:100%;text-align:center;margin-top:16px}
+.ph{border-radius:10px;overflow:hidden;margin-bottom:10px}.ph svg{display:block;width:100%;height:auto}
+</style>
+</head>
+<body>
+<header>
+<div class="top"><label for="lang" style="margin:0;font-weight:600">🌐 Language</label>
+<select id="lang"><option value="en">English</option><option value="te">తెలుగు</option><option value="hi">हिन्दी</option></select></div>
+<h1>🥭 Mamidi Residency</h1>
+<p data-i="tag"></p>
+<a class="btn" href="#book" data-i="cta"></a>
+</header>
+<div class="wrap">
+<section>
+<h2 data-i="rooms"></h2>
+<div class="card"><div class="ph" data-r="1"></div><div class="room"><div><b data-i="r1n"></b><br><small data-i="r1d"></small></div><div class="price">₹800 <span data-i="day"></span></div></div></div>
+<div class="card"><div class="ph" data-r="2"></div><div class="room"><div><b data-i="r2n"></b><br><small data-i="r2d"></small></div><div class="price">₹1,200 <span data-i="day"></span></div></div></div>
+</section>
+<section id="book">
+<h2 data-i="booking"></h2>
+<div class="card">
+<label for="name" data-i="name"></label><input id="name" data-p="name_p">
+<label for="phone" data-i="phone"></label><input id="phone" type="tel" inputmode="tel" data-p="phone_p">
+<label for="room" data-i="room"></label>
+<select id="room"><option data-i="r1n"></option><option data-i="r2n"></option></select>
+<label for="cin" data-i="cin"></label><input id="cin" type="date">
+<label for="cout" data-i="cout"></label><input id="cout" type="date">
+<label for="guests" data-i="guests"></label><input id="guests" type="number" min="1" value="2">
+<a id="send" class="btn" href="#book" target="_blank" rel="noopener" data-i="send"></a>
+</div>
+</section>
+<section>
+<h2 data-i="pay"></h2>
+<div class="card"><p style="margin-top:0" data-i="pay_t"></p><div class="qr" data-i="qr"></div></div>
+</section>
+<section>
+<h2 data-i="contact"></h2>
+<div class="card">
+<p style="margin:0">📞 <a href="tel:+919866391813" style="color:var(--green)">98663 91813</a></p>
+<p style="margin:6px 0 0">📍 <span data-i="addr"></span></p>
+<p style="margin:6px 0 0">🕑 <span data-i="times"></span></p>
+</div>
+</section>
+</div>
+<footer>© Mamidi Residency</footer>
+<script>
+var PHONE="919866391813";
+var EN_ROOMS=["Non-AC Room (₹800)","AC Room (₹1,200)"];
+var T={
+en:{tag:"Clean rooms, warm hospitality",cta:"Book now",rooms:"Our Rooms",day:"/ day",
+r1n:"Non-AC Room",r1d:"Bed, TV, fan · No AC",r2n:"AC Room",r2d:"Bed, TV, AC",
+booking:"Room Booking",name:"Your name",name_p:"Name",phone:"Phone number",phone_p:"10-digit number",room:"Room type",
+cin:"Check-in date",cout:"Check-out date",guests:"Number of guests",send:"Send booking on WhatsApp",
+fill:"Please fill name, phone and dates",pay:"Advance Payment",
+pay_t:"After sending your booking, scan this QR to pay the advance. Send the payment screenshot on WhatsApp.",
+qr:"📱 Our PhonePe QR will appear here",contact:"Contact Us",addr:"Pillar No. 1732, Madhapur, Hyderabad (opposite Indian Oil Bank)",times:"Check-in: 12 PM · Check-out: 11 AM"},
+te:{tag:"శుభ్రమైన గదులు, మంచి ఆతిథ్యం",cta:"ఇప్పుడే బుక్ చేయండి",rooms:"మా గదులు",day:"/ రోజు",
+r1n:"నాన్-AC రూమ్",r1d:"బెడ్, TV, ఫ్యాన్ · AC లేదు",r2n:"AC రూమ్",r2d:"బెడ్, TV, AC",
+booking:"రూమ్ బుకింగ్",name:"మీ పేరు",name_p:"పేరు",phone:"ఫోన్ నంబర్",phone_p:"10 అంకెల నంబర్",room:"రూమ్ రకం",
+cin:"చెక్-ఇన్ తేదీ",cout:"చెక్-అవుట్ తేదీ",guests:"ఎంత మంది",send:"WhatsApp లో బుకింగ్ పంపండి",
+fill:"పేరు, ఫోన్, తేదీలు నింపండి",pay:"అడ్వాన్స్ పేమెంట్",
+pay_t:"బుకింగ్ పంపిన తర్వాత, ఈ QR స్కాన్ చేసి అడ్వాన్స్ చెల్లించండి. పేమెంట్ స్క్రీన్‌షాట్ WhatsApp లో పంపండి.",
+qr:"📱 ఇక్కడ మా PhonePe QR వస్తుంది",contact:"సంప్రదించండి",addr:"పిల్లర్ నం. 1732, మాదాపూర్, హైదరాబాద్ (ఇండియన్ ఆయిల్ బ్యాంక్ ఎదురుగా)",times:"చెక్-ఇన్: మధ్యాహ్నం 12 · చెక్-అవుట్: ఉదయం 11"},
+hi:{tag:"साफ-सुथरे कमरे, बेहतरीन मेहमाननवाज़ी",cta:"अभी बुक करें",rooms:"हमारे कमरे",day:"/ दिन",
+r1n:"नॉन-AC रूम",r1d:"बेड, TV, पंखा · AC नहीं",r2n:"AC रूम",r2d:"बेड, TV, AC",
+booking:"रूम बुकिंग",name:"आपका नाम",name_p:"नाम",phone:"फ़ोन नंबर",phone_p:"10 अंकों का नंबर",room:"रूम का प्रकार",
+cin:"चेक-इन की तारीख",cout:"चेक-आउट की तारीख",guests:"मेहमानों की संख्या",send:"WhatsApp पर बुकिंग भेजें",
+fill:"कृपया नाम, फ़ोन और तारीख भरें",pay:"एडवांस पेमेंट",
+pay_t:"बुकिंग भेजने के बाद, यह QR स्कैन करके एडवांस दें। पेमेंट का स्क्रीनशॉट WhatsApp पर भेजें।",
+qr:"📱 यहाँ हमारा PhonePe QR आएगा",contact:"संपर्क करें",addr:"पिलर नं. 1732, माधापुर, हैदराबाद (इंडियन ऑयल बैंक के सामने)",times:"चेक-इन: दोपहर 12 · चेक-आउट: सुबह 11"}
+};
+var cur="en";
+function setLang(l){cur=l;document.documentElement.lang=l;var t=T[l];
+document.querySelectorAll("[data-i]").forEach(function(e){e.textContent=t[e.getAttribute("data-i")]});
+document.querySelectorAll("[data-p]").forEach(function(e){e.placeholder=t[e.getAttribute("data-p")]})}
+document.getElementById("lang").addEventListener("change",function(){setLang(this.value)});
+function bed(x,w){return '<rect x="'+x+'" y="80" width="'+w+'" height="20" rx="4" fill="#8d5a2b"/><rect x="'+x+'" y="95" width="'+w+'" height="40" rx="6" fill="#66bb6a"/><rect x="'+(x+8)+'" y="88" width="'+(w*0.3)+'" height="14" rx="5" fill="#fff"/><rect x="'+x+'" y="112" width="'+w+'" height="23" rx="6" fill="#f6b800"/><rect x="'+(x+6)+'" y="135" width="8" height="10" fill="#5d3a1a"/><rect x="'+(x+w-14)+'" y="135" width="8" height="10" fill="#5d3a1a"/>'}
+function room(n){var s='<svg viewBox="0 0 320 180" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sample room illustration"><rect width="320" height="130" fill="#fff1b8"/><rect y="130" width="320" height="50" fill="#c8a46b"/><rect x="215" y="22" width="70" height="55" fill="#bde3f5" stroke="#fff" stroke-width="4"/><path d="M250 22v55M215 50h70" stroke="#fff" stroke-width="3"/>';
+s+=bed(95,130);
+if(n==1){s+='<g stroke="#555" stroke-width="5" stroke-linecap="round"><path d="M160 20v10M130 30h60"/></g><circle cx="160" cy="30" r="5" fill="#333"/>'}
+else{s+='<rect x="30" y="18" width="90" height="24" rx="5" fill="#fff" stroke="#cfcfcf"/><path d="M40 34h70" stroke="#bbb" stroke-width="3"/>'}
+{s+='<rect x="18" y="62" width="62" height="38" rx="3" fill="#222"/><rect x="22" y="66" width="54" height="30" fill="#3a6ea5"/>'}
+return s+'<text x="8" y="172" font-size="9" fill="#fff" opacity=".85">Sample illustration</text></svg>'}
+document.querySelectorAll("[data-r]").forEach(function(e){e.innerHTML=room(+e.getAttribute("data-r"))});
+setLang("en");
+document.getElementById("send").addEventListener("click",function(e){
+var v=function(i){return document.getElementById(i).value.trim()};
+if(!v("name")||!v("phone")||!v("cin")||!v("cout")){e.preventDefault();this.textContent=T[cur].fill;return}
+var m="Hello, room booking at Mamidi Residency:\nName: "+v("name")+"\nPhone: "+v("phone")+"\nRoom: "+EN_ROOMS[document.getElementById("room").selectedIndex]+"\nCheck-in: "+v("cin")+"\nCheck-out: "+v("cout")+"\nGuests: "+v("guests");
+this.href="https://wa.me/"+PHONE+"?text="+encodeURIComponent(m);
+this.textContent=T[cur].send;
+});
+if("serviceWorker" in navigator){navigator.serviceWorker.register("sw.js").catch(function(){})}
+</script>
+</body>
+</html>
